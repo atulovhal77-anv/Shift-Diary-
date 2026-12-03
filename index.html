@@ -2,6 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Shift Diary</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<meta name="theme-color" content="#1f5fbf">
+
 <style>
 :root{--bg:#f2f4f7;--card:#fff;--ink:#17202b;--mute:#5d6b7a;--line:#d9dee5;--a:#1f5fbf;--on-a:#fff;--ot:#b4570a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161d;--card:#1a232d;--ink:#eaf0f6;--mute:#93a1b0;--line:#2c3947;--a:#6aa4ff;--on-a:#0b1522;--ot:#ffb066}}
@@ -436,4 +440,4 @@ app.oncontextmenu=e=>{if(e.target.closest&&e.target.closest("[data-lp]"))e.preve
 app.onchange=e=>{const dk=(e.target.dataset||{}).k||"";if(dk.startsWith("p:")&&view==="prof"&&profOK()!==profWas)draw();if(e.target.id==="rf"){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(canRestore())doRestore(d)}catch(x){msg(L("badFile"))}};r.readAsText(f);e.target.value=""}};
 app.onkeydown=e=>{if(e.key==="Enter"&&e.target.id==="admPw"){const b=document.querySelector('[data-a="admGo"]');if(b)b.click()}if(e.key==="Enter"&&e.target.id==="pinIn"){const b=document.querySelector('[data-a="pinOk"]');if(b)b.click()}};
 load();snap(false);try{navigator.storage.persist()}catch(e){}sel=today();mo=sel.slice(0,7);profWas=profOK();draw();srvStart();
-</script></body></html>
+</script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");</script></body></html>
