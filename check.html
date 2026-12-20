@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Shift Diary - इन्स्टॉल तपासणी</title>
+<style>body{font:16px/1.5 system-ui,"Noto Sans Devanagari",sans-serif;margin:0 auto;padding:16px;max-width:560px;color:#17202b}
+h1{font-size:20px}.r{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #d9dee5}.k{flex:none;width:22px;font-weight:700}
+.ok{color:#1a7f4b}.bad{color:#c0392b}.v{margin-top:14px;padding:12px;border-radius:12px;font-weight:600}
+.v.g{background:#e3f6ec}.v.b{background:#fdeaea}small{color:#5d6b7a;display:block;font-weight:400}</style></head>
+<body><h1>My Shift Diary: इन्स्टॉल तपासणी</h1>
+<p>ॲप इन्स्टॉल होण्यासाठी लागणाऱ्या फाइल तुमच्या साइटवर आहेत का ते ही पाने तपासतात.</p>
+<div id="out">तपासत आहे...</div>
+<script>
+(async function(){
+ var out=document.getElementById("out"),rows=[],bad=0;
+ var base=location.href.split("#")[0].split("?")[0].replace(/[^\/]*$/,"");
+ function add(ok,t,s){rows.push('<div class="r"><span class="k '+(ok?'ok':'bad')+'">'+(ok?'\u2713':'\u2717')+'</span><span>'+t+(s?'<small>'+s+'</small>':'')+'</span></div>');if(!ok)bad++}
+ async function get(f){try{var r=await fetch(base+f,{cache:"no-store"});return r}catch(e){return null}}
+ add(location.protocol==="https:","साइट https वर आहे","इन्स्टॉलसाठी https लागते");
+ var idx=await get("index.html");
+ if(!idx||!idx.ok)add(false,"index.html सापडली नाही","ही फाइल अपलोड करा");
+ else{var t=await idx.text();add(/rel="manifest"/.test(t),"index.html मध्ये manifest ची जोडणी आहे","नसेल तर तुम्ही ॲपची चुकीची फाइल (artifact वाली) अपलोड केली आहे. zip मधली index.html वापरा")}
+ var mr=await get("manifest.webmanifest"),m=null;
+ if(!mr||!mr.ok)add(false,"manifest.webmanifest सापडली नाही","ही फाइल अपलोड करा. हेच \u201cThis app cannot be installed\u201d चे सर्वात मोठे कारण आहे");
+ else{try{m=await mr.json();add(true,"manifest.webmanifest उघडते")}catch(e){add(false,"manifest.webmanifest वाचता आली नाही","फाइल बिघडली आहे, पुन्हा अपलोड करा")}}
+ if(m){add(!!m.name&&!!m.start_url&&m.display==="standalone","manifest मध्ये नाव, start_url आणि display आहेत");
+  var sizes={};(m.icons||[]).forEach(function(i){sizes[i.sizes]=i.src});
+  for(var s of ["192x192","512x512"]){
+   if(!sizes[s]){add(false,"manifest मध्ये "+s+" आयकॉन नाही");continue}
+   var ir=null;try{ir=await fetch(new URL(sizes[s],base+"manifest.webmanifest"),{cache:"no-store"})}catch(e){}
+   add(!!(ir&&ir.ok&&/image\/png/.test(ir.headers.get("content-type")||"")),"आयकॉन "+s+" ("+sizes[s]+") उघडतो","सापडला नाही तर ही PNG फाइल अपलोड करा")}}
+ var sw=await get("sw.js");add(!!(sw&&sw.ok),"sw.js उघडते (ऑफलाइन चालण्यासाठी)");
+ var cf=await get("config.js");add(!!(cf&&cf.ok),"config.js उघडते","नसेल तर अपलोड करा (नोंदणीसाठी)");
+ var ar="serviceWorker" in navigator?await navigator.serviceWorker.getRegistrations():[];
+ add(ar.length>0,"ऑफलाइन सेवा (service worker) चालू आहे","ॲप एकदा उघडून पान रिफ्रेश करा");
+ out.innerHTML=rows.join("")+'<div class="v '+(bad?'b':'g')+'">'+(bad?'काही फाइल कमी आहेत किंवा चुकीच्या आहेत. वरच्या \u2717 असलेल्या फाइल अपलोड करा. मग 1-2 मिनिटांनी हे पान पुन्हा उघडा.':'सर्व ठीक आहे. आता ॲप उघडून Chrome च्या \u22ee मेनूमध्ये Install app निवडा.')+'</div>';
+})();
+</script></body></html>

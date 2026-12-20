@@ -1,6 +1,13 @@
-/* My Shift Diary - server address (optional)
-   Paste the Web app URL you get from Google Apps Script between the quotes, for example:
-   window.SD_CONFIG={server:"https://script.google.com/macros/s/AKfycb.../exec"};
-   Leave it empty ("") to run the app WITHOUT registration (everything else works).
-   After editing, upload the whole folder to Netlify again. */
-window.SD_CONFIG={server:""};
+/* My Shift Diary - server settings (optional)
+
+   server  : paste the Web app address from Google Apps Script between the quotes, for example
+             "https://script.google.com/macros/s/AKfycb.../exec"
+             Leave it "" to run the app WITHOUT any server (everything else works, nobody is listed).
+
+   require : true  = every user must sign up once (name, phone number, blood group + consent).
+                     Everyone who uses the app is then added to your list automatically.
+             false = signing up is optional (a user can register from "My profile" if they want).
+             (Only matters when a server address is set.)
+
+   After editing, upload the whole folder again (GitHub / Netlify). */
+window.SD_CONFIG={server:"",require:true};

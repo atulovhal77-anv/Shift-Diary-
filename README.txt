@@ -25,6 +25,8 @@ APK हवे असल्यास
  - नंतर index.html बदलला तर sw.js मधील "shift-diary-v3" चा आकडा वाढवा (v4, v5...).
 
 
-सहकाऱ्यांची नोंदणी (ऐच्छिक)
-  config.js मध्ये Google Apps Script चा पत्ता टाका. सविस्तर स्टेप्स shift-diary-server.zip मधील SETUP.txt मध्ये आहेत.
-  config.js रिकामे ठेवले तर नोंदणीशिवाय सर्व काही चालते.
+सहकाऱ्यांची यादी (नोंदणी)
+  config.js मध्ये Google Apps Script चा पत्ता (server) टाका. सविस्तर स्टेप्स shift-diary-server.zip मधील SETUP.txt मध्ये आहेत.
+  require:true असेल तर ॲप वापरण्यासाठी प्रत्येकाला एकदा नोंदणी करावी लागते (नाव, फोन, रक्तगट आणि संमती). त्यामुळे वापरणारे सर्व जण यादीत आपोआप येतात.
+  require:false असेल तर नोंदणी ऐच्छिक राहते. server रिकामे ठेवले तर नोंदणीशिवाय सर्व काही चालते.
+  फाइल बदलल्यावर संपूर्ण फोल्डर पुन्हा अपलोड करा (index.html, manifest.webmanifest, sw.js, config.js, check.html आणि सर्व PNG).
